@@ -1,0 +1,19 @@
+backend:
+  name: github
+  repo: solvedlogic/myblog
+  branch: main
+
+media_folder: 'assets/uploads'
+public_folder: '/assets/uploads'
+
+collections:
+  - name: 'posts'
+    label: 'Blog Posts'
+    folder: '_posts'
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    fields:
+      - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'post' }
+      - { label: 'Title', name: 'title', widget: 'string' }
+      - { label: 'Date', name: 'date', widget: 'datetime' }
+      - { label: 'Body', name: 'body', widget: 'markdown' }
