@@ -13,8 +13,8 @@ publish_mode: editorial_workflow
 # Fitur Ultimate 2: Dynamic Media Folder
 # Ini akan otomatis membuat folder gambar sesuai dengan slug/judul post Anda
 # Contoh output: assets/images/posts/2024-12-12-judul-post/namagambar.jpg
-media_folder: 'assets/images/posts/{{slug}}'
-public_folder: 'assets/images/posts/{{slug}}' 
+media_folder: "assets/images/posts/{{slug}}"
+public_folder: "/myblog/assets/images/posts/{{slug}}"  <-- Tambahkan /myblog di sini
 
 collections:
   - name: 'posts'
