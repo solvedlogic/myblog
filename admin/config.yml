@@ -6,8 +6,15 @@ backend:
   auth_endpoint: /auth
   client_id: "Ov23liMFsDRMdMoMSNpA"
 
-media_folder: 'assets/uploads'
-public_folder: '/assets/uploads'
+# Fitur Ultimate 1: Editorial Workflow (Draft -> Review -> Publish)
+# Mengharuskan Anda melakukan "Set Status" ke Ready sebelum publish
+publish_mode: editorial_workflow
+
+# Fitur Ultimate 2: Dynamic Media Folder
+# Ini akan otomatis membuat folder gambar sesuai dengan slug/judul post Anda
+# Contoh output: assets/images/posts/2024-12-12-judul-post/namagambar.jpg
+media_folder: "assets/images/posts/{{slug}}"
+public_folder: "/assets/images/posts/{{slug}}"
 
 collections:
   - name: 'posts'
@@ -18,5 +25,16 @@ collections:
     fields:
       - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'post' }
       - { label: 'Title', name: 'title', widget: 'string' }
-      - { label: 'Date', name: 'date', widget: 'datetime' }
+      - { label: 'Publish Date', name: 'date', widget: 'datetime', format: 'YYYY-MM-DD HH:mm:ss Z' }
+      
+      # Field Categories & Tags
+      - { label: 'Categories', name: 'categories', widget: 'list', required: false, default: [] }
+      - { label: 'Tags', name: 'tags', widget: 'list', required: false, default: [] }
+      
+      # Field Image, Author, & TOC
+      - { label: 'Featured Image', name: 'image', widget: 'image', required: false, hint: 'Pilih gambar unggulan untuk post ini' }
+      - { label: 'Author', name: 'author', widget: 'string', default: 'Sena' }
+      - { label: 'Enable Table of Contents', name: 'toc', widget: 'boolean', default: true, required: false }
+      
+      # Body
       - { label: 'Body', name: 'body', widget: 'markdown' }
