@@ -73,6 +73,10 @@ collections:
     folder: "_authors"
     create: true
     slug: "{{slug}}"
+    # TAMBAHKAN 2 BARIS INI:
+    media_folder: "assets/images/authors"
+    public_folder: "/myblog/assets/images/authors"
+    
     fields:
       - { label: "Username", name: "username", widget: "string" }
       - { label: "Display Name", name: "title", widget: "string" }
