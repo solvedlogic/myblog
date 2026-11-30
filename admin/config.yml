@@ -4,7 +4,7 @@ backend:
   branch: main
   base_url: https://decap-cms-oauth.vercel.app
   auth_endpoint: /auth
-  client_id: "Ov23liMFsDRMdMoMSNpA"
+  client_id: 'Ov23liMFsDRMdMoMSNpA'
 
 # Fitur Ultimate 1: Editorial Workflow (Draft -> Review -> Publish)
 # Mengharuskan Anda melakukan "Set Status" ke Ready sebelum publish
@@ -13,8 +13,8 @@ publish_mode: editorial_workflow
 # Fitur Ultimate 2: Dynamic Media Folder
 # Ini akan otomatis membuat folder gambar sesuai dengan slug/judul post Anda
 # Contoh output: assets/images/posts/2024-12-12-judul-post/namagambar.jpg
-media_folder: "assets/images/posts/{{slug}}"
-public_folder: "/assets/images/posts/{{slug}}"
+media_folder: 'assets/images/posts/{{slug}}'
+public_folder: 'assets/images/posts/{{slug}}' 
 
 collections:
   - name: 'posts'
@@ -25,16 +25,67 @@ collections:
     fields:
       - { label: 'Layout', name: 'layout', widget: 'hidden', default: 'post' }
       - { label: 'Title', name: 'title', widget: 'string' }
-      - { label: 'Publish Date', name: 'date', widget: 'datetime', format: 'YYYY-MM-DD HH:mm:ss Z' }
-      
+      - {
+          label: 'Publish Date',
+          name: 'date',
+          widget: 'datetime',
+          format: 'YYYY-MM-DD HH:mm:ss Z',
+        }
+
       # Field Categories & Tags
-      - { label: 'Categories', name: 'categories', widget: 'list', required: false, default: [] }
-      - { label: 'Tags', name: 'tags', widget: 'list', required: false, default: [] }
-      
+      - {
+          label: 'Categories',
+          name: 'categories',
+          widget: 'list',
+          required: false,
+          default: [],
+        }
+      - {
+          label: 'Tags',
+          name: 'tags',
+          widget: 'list',
+          required: false,
+          default: [],
+        }
+
       # Field Image, Author, & TOC
-      - { label: 'Featured Image', name: 'image', widget: 'image', required: false, hint: 'Pilih gambar unggulan untuk post ini' }
+      - {
+          label: 'Featured Image',
+          name: 'image',
+          widget: 'image',
+          required: false,
+          hint: 'Pilih gambar unggulan untuk post ini',
+        }
       - { label: 'Author', name: 'author', widget: 'string', default: 'Sena' }
-      - { label: 'Enable Table of Contents', name: 'toc', widget: 'boolean', default: true, required: false }
-      
+      - {
+          label: 'Enable Table of Contents',
+          name: 'toc',
+          widget: 'boolean',
+          default: true,
+          required: false,
+        }
+
       # Body
       - { label: 'Body', name: 'body', widget: 'markdown' }
+
+  - name: 'authors'
+    label: 'Authors'
+    folder: '_authors'
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - { label: 'Username', name: 'username', widget: 'string' }
+      - { label: 'Display Name', name: 'title', widget: 'string' }
+      - {
+          label: 'GitHub Username',
+          name: 'github',
+          widget: 'string',
+          required: false,
+        }
+      - {
+          label: 'Avatar URL',
+          name: 'avatar',
+          widget: 'string',
+          required: false,
+        }
+      - { label: 'Bio', name: 'body', widget: 'markdown', required: false }
