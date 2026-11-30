@@ -43,7 +43,7 @@ post_class: post-template
                             {% endif %}
                         </div>
                         <!-- Menggunakan field body dari Decap CMS untuk bio -->
-                        <div class="author-description">{{ author.body | strip_html }}</div>
+                        <div class="author-description">{{ author.content | strip_html }}</div>
                     </div>
                 </div>
                 {% endif %}
