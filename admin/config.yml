@@ -2,6 +2,9 @@ backend:
   name: github
   repo: solvedlogic/myblog
   branch: main
+  base_url: https://decap-cms-oauth.vercel.app
+  auth_endpoint: /auth
+  client_id: "Ov23liMFsDRMdMoMSNpA"
 
 media_folder: 'assets/uploads'
 public_folder: '/assets/uploads'
