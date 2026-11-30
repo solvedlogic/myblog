@@ -14,7 +14,7 @@ publish_mode: editorial_workflow
 # Ini akan otomatis membuat folder gambar sesuai dengan slug/judul post Anda
 # Contoh output: assets/images/posts/2024-12-12-judul-post/namagambar.jpg
 media_folder: "assets/images/posts/{{slug}}"
-public_folder: "/myblog/assets/images/posts/{{slug}}"  <-- Tambahkan /myblog di sini
+public_folder: "/myblog/assets/images/posts/{{slug}}"
 
 collections:
   - name: 'posts'
