@@ -27,15 +27,16 @@ post_class: post-template
                         {% if author.avatar %}
                         <img class="author-thumb" src="{{site.baseurl}}/{{ author.avatar }}" alt="{{ author.display_name }}">
                         {% else %}
-                        <img class="author-thumb" src="https://www.gravatar.com/avatar/{{ author.gravatar }}?s=250&d=mm&r=x" alt="{{ author.display_name }}">
+                        <!-- Ini akan otomatis membuat gambar profil berdasarkan nama author -->
+                        <img class="author-thumb" src="https://ui-avatars.com/api/?name={{ page.author }}&background=random&color=fff&size=128" alt="{{ page.author }}">
                         {% endif %}
                     </div>
                     <div class="col-xs-12 col-md-9 col-lg-10 text-center text-md-left">
                         <div class="author-meta">
                             {% if author.web %}
-                            <a target="_blank" rel="noopener" class="link-dark" href="{{ author.web }}">{{ author.display_name }}</a>
+                            <a target="_blank" rel="noopener" class="link-dark" href="{{ author.web }}">{{ author.display_name | default: page.author }}</a>
                             {% else %}
-                            <span class="link-dark">{{ author.display_name }}</span>
+                            <span class="link-dark">{{ author.display_name | default: page.author }}</span>
                             {% endif %}
 
                             {% assign follow_url = author.follow_url | default: author.twitter %}
