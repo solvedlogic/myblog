@@ -25,7 +25,7 @@ post_class: post-template
                 <div class="row post-top-meta">
                     <div class="col-xs-12 col-md-3 col-lg-2 text-center text-md-left mb-4 mb-md-0">
                         {% if author.avatar %}
-                        <img class="author-thumb" src="{{site.baseurl}}/{{ author.avatar }}" alt="{{ author.display_name }}">
+                        <img class="author-thumb" src="{{ author.avatar | relative_url }}" alt="{{ author.display_name }}">
                         {% else %}
                         <!-- Ini akan otomatis membuat gambar profil berdasarkan nama author -->
                         <img class="author-thumb" src="https://ui-avatars.com/api/?name={{ page.author }}&background=random&color=fff&size=128" alt="{{ page.author }}">
