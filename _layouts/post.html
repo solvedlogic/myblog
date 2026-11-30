@@ -15,8 +15,9 @@ post_class: post-template
         </div>
 
         <!-- Post -->
-        {% assign author = site.data.authors[page.author] %}
-
+        {% assign author_pages = site.authors | where: "username", page.author %}
+        {% assign author = author_pages | first %}
+        
         <div class="col-md-9 flex-first flex-md-unordered">
             <div class="mainheading">
 
@@ -25,26 +26,24 @@ post_class: post-template
                 <div class="row post-top-meta">
                     <div class="col-xs-12 col-md-3 col-lg-2 text-center text-md-left mb-4 mb-md-0">
                         {% if author.avatar %}
-                        <img class="author-thumb" src="{{ author.avatar | relative_url }}" alt="{{ author.display_name }}">
+                        <!-- Menggunakan pengecekan agar URL eksternal tidak dirusak oleh relative_url -->
+                        <img class="author-thumb" src="{% if author.avatar contains '://' %}{{ author.avatar }}{% else %}{{ author.avatar | relative_url }}{% endif %}" alt="{{ author.title | default: page.author }}">
                         {% else %}
-                        <!-- Ini akan otomatis membuat gambar profil berdasarkan nama author -->
+                        <!-- Fallback jika avatar kosong -->
                         <img class="author-thumb" src="https://ui-avatars.com/api/?name={{ page.author }}&background=random&color=fff&size=128" alt="{{ page.author }}">
                         {% endif %}
                     </div>
                     <div class="col-xs-12 col-md-9 col-lg-10 text-center text-md-left">
                         <div class="author-meta">
-                            {% if author.web %}
-                            <a target="_blank" rel="noopener" class="link-dark" href="{{ author.web }}">{{ author.display_name | default: page.author }}</a>
+                            {% if author.github %}
+                            <!-- Menggunakan field github dari Decap CMS -->
+                            <a target="_blank" rel="noopener" class="link-dark" href="https://github.com/{{ author.github }}">{{ author.title | default: page.author }}</a>
                             {% else %}
-                            <span class="link-dark">{{ author.display_name | default: page.author }}</span>
-                            {% endif %}
-
-                            {% assign follow_url = author.follow_url | default: author.twitter %}
-                            {% if follow_url %}
-                            <a target="_blank" rel="noopener" href="{{ follow_url }}" class="btn follow">{{ author.follow_label | default: "Follow" }}</a>
+                            <span class="link-dark">{{ author.title | default: page.author }}</span>
                             {% endif %}
                         </div>
-                        <div class="author-description">{{ author.description }}</div>
+                        <!-- Menggunakan field body dari Decap CMS untuk bio -->
+                        <div class="author-description">{{ author.body | strip_html }}</div>
                     </div>
                 </div>
                 {% endif %}
@@ -212,7 +211,7 @@ https://search.google.com/structured-data/testing-tool/u/0/
   },
   "author": {
     "@type": "Person",
-    "name": "{{ author.display_name }}"
+    "name": "{{ author.title | default: page.author }}"
   },
   "datePublished": "{{ page.date | date:"%Y-%m-%d" }}",
   "reviewRating": {
