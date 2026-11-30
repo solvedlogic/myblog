@@ -1,0 +1,5 @@
+Axeline:
+  display_name: 'Axeline'
+  avatar: 'assets/images/avatar-axeline.jpg' # Upload fotonya ke folder ini
+  description: 'Penulis lepas di Mastermind.'
+  web: 'https://github.com/axeline'
