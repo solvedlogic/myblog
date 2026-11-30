@@ -1,39 +1,45 @@
 # Site
-name: "Mastermind"
-title: "Mastermind"
+name: 'Mastermind'
+title: 'Mastermind'
 description: "I don't know what I'm doing, but it works."
-logo: "assets/images/about/sho.jpeg"
-favicon: "assets/images/favicons/favicon.ico"
-url: "https://solvedlogic.github.io"
-canonical_url: "https://solvedlogic.github.io"
-baseurl: "/myblog"
-google_analytics: "G-QN1JHQ7WLQ"
+logo: 'assets/images/about/sho.jpeg'
+favicon: 'assets/images/favicons/favicon.ico'
+url: 'https://solvedlogic.github.io'
+canonical_url: 'https://solvedlogic.github.io'
+baseurl: '/myblog'
+google_analytics: 'G-QN1JHQ7WLQ'
 
 # Giscus comments (https://giscus.app)
 # Fill these values from the giscus.app setup page.
 giscus:
-  repo: "solvedlogic/myblog" # e.g. "tw3lveparsecs/tw3lveparsecs.github.io"
-  repo_id: "R_kgDORG3Y5Q"
-  category: "General"
-  category_id: "DIC_kwDORG3Y5c4C18R_"
-  mapping: "title" # pathname | url | title | og:title | specific
+  repo: 'solvedlogic/myblog'
+  repo_id: 'R_kgDORG3Y5Q'
+  category: 'General'
+  category_id: 'DIC_kwDORG3Y5c4C18R_'
+  mapping: 'title'
   strict: 0
   reactions_enabled: 1
   emit_metadata: 0
-  input_position: "bottom" # bottom | top
-  theme: "preferred_color_scheme"
-  lang: "id"
-  loading: "lazy"
-include: ["_pages"]
+  input_position: 'bottom'
+  theme: 'preferred_color_scheme'
+  lang: 'id'
+  loading: 'lazy'
+
+include: ['_pages']
 permalink: /:title/
+
+# TAMBAHKAN BAGIAN INI (Untuk membaca folder _authors dari CMS)
+collections:
+  authors:
+    output: true
 
 # Social links (used in header)
 social:
-  github: "https://github.com/solvedlogic"
-  linkedin: ""
-  email: "ricowibisana7@gmail.com"
-  instagram : "https://www.instagram.com/rikowibisana/?__pwa=1"
-  spotify : https://open.spotify.com/user/ricowibisana69?si=5ea699c817694c09
+  github: 'https://github.com/solvedlogic'
+  linkedin: ''
+  email: 'ricowibisana7@gmail.com'
+  instagram: 'https://www.instagram.com/rikowibisana/?__pwa=1'
+  spotify: https://open.spotify.com/user/ricowibisana69?si=5ea699c817694c09
 
 # Plugins
 plugins:
@@ -49,7 +55,7 @@ jekyll-archives:
     - categories
   layout: archive
   permalinks:
-    category: "/category/:name/"
+    category: '/category/:name/'
 
 # Pagination
 paginate: 6
@@ -66,18 +72,18 @@ kramdown:
       line_numbers: true
 
 # Adsense (change to "enabled" to activate, also your client id and ad slot. Create a new ad unit from your Adsense account to get the slot.)
-adsense: "disabled"
-adsense-data-ad-client: "ca-pub-3412143450191416"
-adsense-data-ad-slot: "1363087678"
+adsense: 'disabled'
+adsense-data-ad-client: 'ca-pub-3412143450191416'
+adsense-data-ad-slot: '1363087678'
 
 # Lazy Images ("enabled" or "disabled")
-lazyimages: "disabled"
+lazyimages: 'disabled'
 
 # Mermaid diagrams
 # Enable per-page with front matter: `mermaid: true`
 # Or enable globally here.
 mermaid:
   enabled: false
-  version: "10"
+  version: '10'
 
 exclude: [changelog.md, LICENSE.txt, README.md, Gemfile, Gemfile.lock]

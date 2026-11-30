@@ -68,24 +68,14 @@ collections:
       # Body
       - { label: 'Body', name: 'body', widget: 'markdown' }
 
-  - name: 'authors'
-    label: 'Authors'
-    folder: '_authors'
+  - name: "authors"
+    label: "Authors"
+    folder: "_authors"
     create: true
-    slug: '{{slug}}'
+    slug: "{{slug}}"
     fields:
-      - { label: 'Username', name: 'username', widget: 'string' }
-      - { label: 'Display Name', name: 'title', widget: 'string' }
-      - {
-          label: 'GitHub Username',
-          name: 'github',
-          widget: 'string',
-          required: false,
-        }
-      - {
-          label: 'Avatar URL',
-          name: 'avatar',
-          widget: 'string',
-          required: false,
-        }
-      - { label: 'Bio', name: 'body', widget: 'markdown', required: false }
+      - { label: "Username", name: "username", widget: "string" }
+      - { label: "Display Name", name: "title", widget: "string" }
+      - { label: "GitHub Username", name: "github", widget: "string", required: false }
+      - { label: "Avatar URL", name: "avatar", widget: "image", required: false, hint: "Upload gambar atau masukkan link URL" }
+      - { label: "Bio", name: "body", widget: "markdown", required: false }
